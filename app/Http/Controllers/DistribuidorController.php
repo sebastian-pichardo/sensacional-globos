@@ -49,9 +49,9 @@ class DistribuidorController extends Controller
         $hint = (string) config('globos.distributor_catalog_hint');
         $clave = trim((string) $request->input('clave', ''));
 
-        if (! Distribuidor::claveEsValida($clave)) {
+        /* if (! Distribuidor::claveEsValida($clave)) {
             return back()->with('catalog_error', $hint);
-        }
+        } */
 
         $path = public_path((string) config('globos.distributor_catalog_path'));
 

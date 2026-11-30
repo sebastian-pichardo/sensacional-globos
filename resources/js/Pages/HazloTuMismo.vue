@@ -53,7 +53,7 @@ const ogImage = computed(() => `${appUrl.value}/img/globos/guirnalda-1.webp`);
             <DiyTechniques />
             <!-- <DiyCreativityCta :lineas-color="lineasColor" /> -->
             <!-- <DiyShakerGlobos /> -->
-            <DiyShakerPalette :tipos-globo="tiposGlobo" />
+            <!-- <DiyShakerPalette :tipos-globo="tiposGlobo" /> -->
             <DiyTutorials />
             <DiyDiagramCta />
         </div>

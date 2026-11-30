@@ -1,40 +1,42 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from "vue";
 
 const images = [
     {
-        src: '/img/productos/galeria0.webp',
-        alt: 'Marca Sensacional con globos de colores y personaje de celebración',
+        src: "/img/productos/galeria000000.webp",
+        alt: "Marca Sensacional con globos de colores y personaje de celebración",
     },
     {
-        src: '/img/productos/galeria1.webp',
-        alt: 'Fotografía de producto de globos Sensacional 1',
+        src: "/img/productos/galeria-sensacional1.webp",
+        alt: "Fotografía de producto de globos Sensacional 1",
     },
     {
-        src: '/img/productos/galeria2.webp',
-        alt: 'Fotografía de producto de globos Sensacional 2',
+        src: "/img/productos/galeria-sensacional2.webp",
+        alt: "Fotografía de producto de globos Sensacional 2",
     },
     {
-        src: '/img/productos/galeria3.webp',
-        alt: 'Fotografía de producto de globos Sensacional 3',
+        src: "/img/productos/galeria-sensacional3.webp",
+        alt: "Fotografía de producto de globos Sensacional 3",
     },
     {
-        src: '/img/productos/galeria4.webp',
-        alt: 'Fotografía de producto de globos Sensacional 4',
+        src: "/img/productos/galeria000001.webp",
+        alt: "Fotografía de producto de globos Sensacional 4",
     },
 ];
 
 const active = ref(null);
-const current = computed(() => (active.value === null ? null : images[active.value]));
+const current = computed(() =>
+    active.value === null ? null : images[active.value],
+);
 
 const open = (index) => {
     active.value = index;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 };
 
 const close = () => {
     active.value = null;
-    document.body.style.overflow = '';
+    document.body.style.overflow = "";
 };
 
 const next = () => {
@@ -55,35 +57,41 @@ const onKey = (event) => {
     if (active.value === null) {
         return;
     }
-    if (event.key === 'Escape') {
+    if (event.key === "Escape") {
         close();
     }
-    if (event.key === 'ArrowRight') {
+    if (event.key === "ArrowRight") {
         next();
     }
-    if (event.key === 'ArrowLeft') {
+    if (event.key === "ArrowLeft") {
         prev();
     }
 };
 
-onMounted(() => window.addEventListener('keydown', onKey));
+onMounted(() => window.addEventListener("keydown", onKey));
 onUnmounted(() => {
-    window.removeEventListener('keydown', onKey);
-    document.body.style.overflow = '';
+    window.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "";
 });
 </script>
 
 <template>
     <section class="bg-white py-16 sm:py-20" aria-labelledby="galeria-titulo">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p class="text-center text-xs font-bold uppercase tracking-[0.2em] text-brand-red">
+            <p
+                class="text-center text-xs font-bold uppercase tracking-[0.2em] text-brand-red"
+            >
                 Momentos Sensacionales
             </p>
-            <h2 id="galeria-titulo" class="mt-2 text-center text-3xl font-extrabold text-gray-900 sm:text-4xl">
+            <h2
+                id="galeria-titulo"
+                class="mt-2 text-center text-3xl font-extrabold text-gray-900 sm:text-4xl"
+            >
                 ¡Vive momentos sensacionales con nosotros!
             </h2>
             <p class="mx-auto mt-3 max-w-2xl text-center text-gray-600">
-                Galería de fotografías de producto. Da clic en una imagen para verla en grande.
+                Galería de fotografías de producto. Da clic en una imagen para
+                verla en grande.
             </p>
 
             <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
@@ -102,7 +110,11 @@ onUnmounted(() => {
                             :src="image.src"
                             :alt="image.alt"
                             class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                            :class="index === 0 ? 'min-h-64 md:min-h-full' : 'aspect-square'"
+                            :class="
+                                index === 0
+                                    ? 'min-h-64 md:min-h-full'
+                                    : 'aspect-square'
+                            "
                         />
                         <span
                             class="pointer-events-none absolute inset-0 bg-black/0 transition group-hover:bg-black/20"
@@ -128,7 +140,12 @@ onUnmounted(() => {
                     aria-label="Cerrar imagen"
                     @click="close"
                 >
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -143,7 +160,12 @@ onUnmounted(() => {
                     aria-label="Imagen anterior"
                     @click="prev"
                 >
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -163,7 +185,12 @@ onUnmounted(() => {
                     aria-label="Imagen siguiente"
                     @click="next"
                 >
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"

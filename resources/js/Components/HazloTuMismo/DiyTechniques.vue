@@ -1,62 +1,101 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from "vue";
 
 const techniques = [
-    {
-        title: 'Guirnaldas y Arcos orgánicos',
-        accent: 'bg-brand-red',
+    /* {
+        title: "Guirnaldas y Arcos orgánicos",
+        accent: "bg-brand-red",
         images: [
-            { src: '/img/globos/guirnalda-1.webp', alt: 'Guirnalda de globos 1' },
-            { src: '/img/globos/guirnalda-2.webp', alt: 'Guirnalda de globos 2' },
-            { src: '/img/globos/guirnalda-3.webp', alt: 'Guirnalda de globos 3' },
+            {
+                src: "/img/globos/guirnalda-1.webp",
+                alt: "Guirnalda de globos 1",
+            },
+            {
+                src: "/img/globos/guirnalda-2.webp",
+                alt: "Guirnalda de globos 2",
+            },
+            {
+                src: "/img/globos/guirnalda-3.webp",
+                alt: "Guirnalda de globos 3",
+            },
+        ],
+    }, */
+    {
+        title: "Paredes de Fondo",
+        accent: "bg-brand-orange",
+        images: [
+            {
+                src: "/img/globos/backdrops-1.webp",
+                alt: "Pared de fondo con globos 1",
+            },
+            {
+                src: "/img/globos/backdrops-2.webp",
+                alt: "Pared de fondo con globos 2",
+            },
+            {
+                src: "/img/globos/backdrops-3.webp",
+                alt: "Pared de fondo con globos 3",
+            },
         ],
     },
     {
-        title: 'Paredes de Fondo',
-        accent: 'bg-brand-orange',
+        title: "Columnas y Torres Temáticas",
+        accent: "bg-brand-yellow",
         images: [
-            { src: '/img/globos/backdrops-1.webp', alt: 'Pared de fondo con globos 1' },
-            { src: '/img/globos/backdrops-2.webp', alt: 'Pared de fondo con globos 2' },
-            { src: '/img/globos/backdrops-3.webp', alt: 'Pared de fondo con globos 3' },
+            {
+                src: "/img/globos/torre-tematic-globossensacional1.webp",
+                alt: "Torre temática de globos sensacional Dia de muertos",
+            },
+            {
+                src: "/img/globos/torre-tematic-globossensacional2.webp",
+                alt: "Torre temática de globos sensacional patria",
+            },
+            {
+                src: "/img/globos/torre-tematic-globossensacional3.webp",
+                alt: "Torre temática de globos sensacional",
+            },
+            //{ src: '/img/globos/torre-tematica-4.webp', alt: 'Torre temática de globos 4' },
         ],
     },
     {
-        title: 'Columnas y Torres Temáticas',
-        accent: 'bg-brand-yellow',
+        title: "Mosaicos de globos",
+        accent: "bg-brand-green",
         images: [
-            { src: '/img/globos/torre-tematica-1.webp', alt: 'Torre temática de globos 1' },
-            { src: '/img/globos/torre-tematica-2.webp', alt: 'Torre temática de globos 2' },
-            { src: '/img/globos/torre-tematica-3.webp', alt: 'Torre temática de globos 3' },
-            { src: '/img/globos/torre-tematica-4.webp', alt: 'Torre temática de globos 4' },
+            {
+                src: "/img/globos/mosaico-globos-sensacional1.webp",
+                alt: "Mosaico de globos sensacional",
+            },
+            { src: "/img/globos/mosaico-2.webp", alt: "Mosaico de globos 2" },
+            { src: "/img/globos/mosaico-3.webp", alt: "Mosaico de globos 3" },
         ],
     },
-    {
-        title: 'Mosaicos de globos',
-        accent: 'bg-brand-green',
+    /* {
+        title: "Esculturas en 3D",
+        accent: "bg-brand-cyan",
         images: [
-            { src: '/img/globos/mosaico-1.webp', alt: 'Mosaico de globos 1' },
-            { src: '/img/globos/mosaico-2.webp', alt: 'Mosaico de globos 2' },
-            { src: '/img/globos/mosaico-3.webp', alt: 'Mosaico de globos 3' },
+            {
+                src: "/img/globos/escultura-1.webp",
+                alt: "Escultura 3D de globos 1",
+            },
+            {
+                src: "/img/globos/escultura-2.webp",
+                alt: "Escultura 3D de globos 2",
+            },
+            {
+                src: "/img/globos/escultura-3.webp",
+                alt: "Escultura 3D de globos 3",
+            },
         ],
-    },
-    {
-        title: 'Esculturas en 3D',
-        accent: 'bg-brand-cyan',
+    }, */
+    /* {
+        title: "Caída de globos",
+        accent: "bg-brand-purple",
         images: [
-            { src: '/img/globos/escultura-1.webp', alt: 'Escultura 3D de globos 1' },
-            { src: '/img/globos/escultura-2.webp', alt: 'Escultura 3D de globos 2' },
-            { src: '/img/globos/escultura-3.webp', alt: 'Escultura 3D de globos 3' },
+            { src: "/img/globos/caida-globo-1.webp", alt: "Caída de globos 1" },
+            { src: "/img/globos/caida-globo-2.webp", alt: "Caída de globos 2" },
+            { src: "/img/globos/caida-globo-3.webp", alt: "Caída de globos 3" },
         ],
-    },
-    {
-        title: 'Caída de globos',
-        accent: 'bg-brand-purple',
-        images: [
-            { src: '/img/globos/caida-globo-1.webp', alt: 'Caída de globos 1' },
-            { src: '/img/globos/caida-globo-2.webp', alt: 'Caída de globos 2' },
-            { src: '/img/globos/caida-globo-3.webp', alt: 'Caída de globos 3' },
-        ],
-    },
+    }, */
 ];
 
 const flatImages = computed(() =>
@@ -69,16 +108,18 @@ const flatImages = computed(() =>
 );
 
 const active = ref(null);
-const current = computed(() => (active.value === null ? null : flatImages.value[active.value]));
+const current = computed(() =>
+    active.value === null ? null : flatImages.value[active.value],
+);
 
 const open = (globalIndex) => {
     active.value = globalIndex;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
 };
 
 const close = () => {
     active.value = null;
-    document.body.style.overflow = '';
+    document.body.style.overflow = "";
 };
 
 const next = () => {
@@ -92,20 +133,21 @@ const prev = () => {
     if (active.value === null) {
         return;
     }
-    active.value = (active.value - 1 + flatImages.value.length) % flatImages.value.length;
+    active.value =
+        (active.value - 1 + flatImages.value.length) % flatImages.value.length;
 };
 
 const onKey = (event) => {
     if (active.value === null) {
         return;
     }
-    if (event.key === 'Escape') {
+    if (event.key === "Escape") {
         close();
     }
-    if (event.key === 'ArrowRight') {
+    if (event.key === "ArrowRight") {
         next();
     }
-    if (event.key === 'ArrowLeft') {
+    if (event.key === "ArrowLeft") {
         prev();
     }
 };
@@ -119,26 +161,32 @@ const globalIndexFor = (techniqueIndex, imageIndex) => {
 };
 
 const imageAspectClass = (imageIndex) =>
-    imageIndex === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]';
+    imageIndex === 0 ? "aspect-[16/9]" : "aspect-[4/3]";
 
-onMounted(() => window.addEventListener('keydown', onKey));
+onMounted(() => window.addEventListener("keydown", onKey));
 onUnmounted(() => {
-    window.removeEventListener('keydown', onKey);
-    document.body.style.overflow = '';
+    window.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "";
 });
 </script>
 
 <template>
     <section class="bg-white py-16 sm:py-20" aria-labelledby="tecnicas-titulo">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p class="text-center text-xs font-bold uppercase tracking-[0.2em] text-brand-red">
+            <p
+                class="text-center text-xs font-bold uppercase tracking-[0.2em] text-brand-red"
+            >
                 Técnicas
             </p>
-            <h2 id="tecnicas-titulo" class="mt-2 text-center text-3xl font-extrabold text-gray-900 sm:text-4xl">
+            <h2
+                id="tecnicas-titulo"
+                class="mt-2 text-center text-3xl font-extrabold text-gray-900 sm:text-4xl"
+            >
                 Inspírate y crea
             </h2>
             <p class="mx-auto mt-3 max-w-2xl text-center text-gray-600">
-                Mini galerías de cada técnica. Da clic en una foto para verla en grande.
+                Mini galerías de cada técnica. Da clic en una foto para verla en
+                grande.
             </p>
 
             <div class="mt-12 space-y-14">
@@ -152,14 +200,20 @@ onUnmounted(() => {
                             class="h-3 w-3 shrink-0 rounded-full"
                             aria-hidden="true"
                         />
-                        <h3 class="text-xl font-extrabold text-gray-900 sm:text-2xl">
+                        <h3
+                            class="text-xl font-extrabold text-gray-900 sm:text-2xl"
+                        >
                             {{ technique.title }}
                         </h3>
                     </div>
 
                     <ul
                         class="grid grid-cols-2 gap-3"
-                        :class="technique.images.length === 4 ? 'sm:grid-cols-3' : ''"
+                        :class="
+                            technique.images.length === 4
+                                ? 'sm:grid-cols-3'
+                                : ''
+                        "
                     >
                         <li
                             v-for="(image, imageIndex) in technique.images"
@@ -176,7 +230,14 @@ onUnmounted(() => {
                                 type="button"
                                 class="group relative block w-full overflow-hidden bg-gray-100 shadow-md focus:outline-hidden focus:ring-2 focus:ring-brand-cyan focus:ring-offset-2"
                                 :aria-label="`Ver en grande: ${image.alt}`"
-                                @click="open(globalIndexFor(techniqueIndex, imageIndex))"
+                                @click="
+                                    open(
+                                        globalIndexFor(
+                                            techniqueIndex,
+                                            imageIndex,
+                                        ),
+                                    )
+                                "
                             >
                                 <img
                                     :src="image.src"
@@ -211,7 +272,12 @@ onUnmounted(() => {
                     aria-label="Cerrar imagen"
                     @click="close"
                 >
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -226,7 +292,12 @@ onUnmounted(() => {
                     aria-label="Imagen anterior"
                     @click="prev"
                 >
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -236,7 +307,9 @@ onUnmounted(() => {
                     </svg>
                 </button>
                 <div class="flex max-h-[88vh] max-w-full flex-col items-center">
-                    <p class="mb-3 text-center text-sm font-semibold text-white/90">
+                    <p
+                        class="mb-3 text-center text-sm font-semibold text-white/90"
+                    >
                         {{ current.technique }}
                     </p>
                     <img
@@ -251,7 +324,12 @@ onUnmounted(() => {
                     aria-label="Imagen siguiente"
                     @click="next"
                 >
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"

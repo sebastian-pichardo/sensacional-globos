@@ -90,6 +90,15 @@ return [
             'href' => null,
         ],
         [
+            'image' => '/img/productos/globos-sensacional-certificados.webp',
+            'imageMobile' => '/img/productos/globos-movil-certificados.webp',
+            'name' => '',
+            'sku' => '',
+            'description' => '',
+            'alt' => 'Globos Sensacional certificados',
+            'href' => '/nosotros',
+        ],
+        [
             'image' => '/img/productos/globos-slider4.webp',
             'imageMobile' => '/img/productos/globos-movil-slider4.webp',
             'name' => '',
